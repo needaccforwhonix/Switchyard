@@ -1435,7 +1435,7 @@
 <a href=#1435 id=1435 data-nosnippet>1435</a>    }
 <a href=#1436 id=1436 data-nosnippet>1436</a>}
 <a href=#1437 id=1437 data-nosnippet>1437</a><span class="kw">impl </span>LlmClassifierRouteConfig {
-<a href=#1438 id=1438 data-nosnippet>1438</a>    <span class="kw">fn </span>classifier_mode(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; ClassifierMode {
+<a href=#1438 id=1438 data-nosnippet>1438</a>    <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>classifier_mode(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; ClassifierMode {
 <a href=#1439 id=1439 data-nosnippet>1439</a>        <span class="kw">let </span>default = <span class="kw">if </span><span class="self">self</span>.escalation.is_some() {
 <a href=#1440 id=1440 data-nosnippet>1440</a>            ClassifierMode::Escalation
 <a href=#1441 id=1441 data-nosnippet>1441</a>        } <span class="kw">else </span>{

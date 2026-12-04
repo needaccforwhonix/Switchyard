@@ -3271,10 +3271,16 @@ such clients.</p>
 <td>unset</td>
 <td>Reasoning effort forced on every request to this target, replacing the value the caller sent (<code>reasoning.effort</code> on <code>openai_responses</code>, <code>reasoning_effort</code> on <code>openai_chat</code>, <code>output_config.effort</code> on <code>anthropic_messages</code>, which accepts <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, or <code>max</code>). Use it to run one target at a different effort than the client asked for, for example a strong tier at <code>max</code> behind a client that sends <code>high</code>.</td>
 </tr>
+<tr>
+<td><code>media</code></td>
+<td style="text-align: center;">No</td>
+<td>unset</td>
+<td>Requires the <code>media</code> Cargo feature. Per-target image resizing, video format, frame sampling, and preparation limits. See the <a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/99a638c52e4686b89c23923fb27295490c6eaeb3/crates/libsy-llm-client/MEDIA.md">media settings</a>.</td>
+</tr>
 </tbody>
 </table>
 <p>Switchyard routes on target names, so several targets may share one <code>id</code>. Each target keeps its
-own <code>llm_client</code>, <code>system_prompt</code>, <code>extra_body</code>, <code>omit_body_fields</code>, and <code>reasoning_effort</code>. For
+own <code>llm_client</code>, <code>system_prompt</code>, <code>extra_body</code>, <code>omit_body_fields</code>, <code>reasoning_effort</code>, and <code>media</code>. For
 example, one route can run the same model at two efforts:</p>
 <div class="language-toml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[targets.capable]</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;gpt&quot;</span>
@@ -3384,8 +3390,8 @@ the choice descriptions.</p>
 <tr>
 <td><code>tool_calling</code></td>
 <td style="text-align: center;">No</td>
-<td>unset</td>
-<td>Tool-calling support advertised by <code>GET /v1/models</code>. When <code>false</code>, the server rejects tool definitions, enabled tool controls, and tool history with HTTP 400 before dispatch. Text requests can explicitly disable tools with <code>tool_choice: "none"</code> or parallel calls with <code>parallel_tool_calls: false</code>. Unset values appear as <code>null</code>. Explicit <code>true</code> and unset values do not restrict requests.</td>
+<td><code>true</code></td>
+<td>Tool-calling support advertised by <code>GET /v1/models</code>. When <code>false</code>, the server rejects tool definitions, enabled tool controls, and tool history with HTTP 400 before dispatch. Text requests can explicitly disable tools with <code>tool_choice: "none"</code> or parallel calls with <code>parallel_tool_calls: false</code>. Explicit <code>true</code> and unset values appear as <code>true</code> and do not restrict requests.</td>
 </tr>
 <tr>
 <td><code>reasoning</code></td>
@@ -3397,7 +3403,7 @@ the choice descriptions.</p>
 <td><code>vision</code></td>
 <td style="text-align: center;">No</td>
 <td>unset</td>
-<td>Image-input support advertised in <code>GET /v1/models</code> under <code>data[].capabilities.vision</code>. When <code>false</code>, the server rejects images with HTTP 400 before dispatch, including images in tool results. Unset values appear as <code>null</code>. Explicit <code>true</code> and unset values do not restrict requests. Declare <code>true</code> only when every target the route can select accepts images.</td>
+<td>Image-input support advertised in <code>GET /v1/models</code> under <code>data[].capabilities.vision</code>. When <code>false</code>, the server rejects images with HTTP 400 before dispatch, including images in tool results. Unset values appear as <code>false</code> in <code>GET /v1/models</code>. Explicit <code>true</code> and unset values do not restrict requests. Declare <code>true</code> only when every target the route can select accepts images.</td>
 </tr>
 </tbody>
 </table>
@@ -3413,7 +3419,7 @@ counts. Plain <code>decide</code> and <code>execute</code> retain task routing. 
 </span></code></pre></div>
 <p>All keys are required. Limits must be positive. Missing or stale observations retain
 the task decision. See the
-<a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/8fb8e1bda2eccaffca95bc75f952536e9facd2e0/examples/dynamo-preproc/README.md#task-classification-and-queue-based-routing">Dynamo PreProc example</a>
+<a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/99a638c52e4686b89c23923fb27295490c6eaeb3/examples/dynamo-preproc/README.md#task-classification-and-queue-based-routing">Dynamo PreProc example</a>
 for collection and capacity safeguards.</p>
 <h3 id="noop"><code>noop</code><a class="headerlink" href="#noop" title="Permanent link">&para;</a></h3>
 <p>Returns a buffered assistant response containing <code>OK</code> without calling an
@@ -4638,7 +4644,7 @@ verification policy, tool turns, handoff behavior, and serving modes.</p>
 </tbody>
 </table>
 <p>Start with the <a href="../../routing_algorithms/vgr_routing/#configure-a-route">route configuration</a>
-or the <a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/8fb8e1bda2eccaffca95bc75f952536e9facd2e0/examples/vgr-local-servers.toml">complete local-server example</a>.</p>
+or the <a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/99a638c52e4686b89c23923fb27295490c6eaeb3/examples/vgr-local-servers.toml">complete local-server example</a>.</p>
 <h2 id="validation-errors">Validation Errors<a class="headerlink" href="#validation-errors" title="Permanent link">&para;</a></h2>
 <p><code>--dry-run</code> prefixes configuration failures with
 <code>invalid server config &lt;path&gt;:</code>. Within that wrapper, TOML deserialization
